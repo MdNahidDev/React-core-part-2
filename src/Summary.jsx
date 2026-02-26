@@ -7,6 +7,14 @@
 * [ Conditional Rendering ]
 */
 
+
+/* 
+* 1. Just write a simple fetch with json conversion.
+* 2. Wrap 
+*/
+
+
+
 // fetch("https://jsonplaceholder.typicode.com/users")
 //     .then(res => res.json)
 //     .then(data => console.log(data));

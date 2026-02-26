@@ -1,8 +1,22 @@
 import './App.css'
+import Use from "./use";
 import Batsman from './Batsman'
 import Counter from './counter'
+import Users from './use';
+import { Suspense } from 'react';
+import Friends from './Friends';
+
+const fetchUsers = fetch("https://jsonplaceholder.typicode.com/users")
+  .then(res => res.json())
+
+const fetchFriends = async() =>{
+  const res = await fetch("https://jsonplaceholder.typicode.com/users");
+  return res.json();
+}
+
 
 function App() {
+  const friendsPromise = fetchFriends();
   
   function handleClick(){
     alert("Clicked")
@@ -18,6 +32,14 @@ function App() {
   return (
     <>
       <h1>Vite + React</h1>
+      <Suspense fallback={<h3>Loading........</h3>}>
+        <Use fetchUsers={fetchUsers}></Use>
+      </Suspense>
+
+      <Suspense fallback={<h3>Friends are coming for treat...</h3>}>
+        <Friends friendsPromise={friendsPromise}></Friends>
+      </Suspense>
+
       <Batsman></Batsman>
       <Counter></Counter>
       <button onClick={handleClick}>Click Me</button>
@@ -25,7 +47,7 @@ function App() {
       <button onClick={() => alert("click 3")}>Click Me 3</button>
       <button onClick={() => handleClick4(10)}>Click Me 4</button>
     </>
-  )
+  );
 }
 
 export default App
